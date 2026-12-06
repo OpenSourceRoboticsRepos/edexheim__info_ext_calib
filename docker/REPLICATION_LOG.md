@@ -80,7 +80,8 @@ The 40 proposals cover about 2 Hz of keyframes over 84 s. The database is capped
 ## How to reproduce
 
 ```
-cd /data/ecervera/OSRR/RAL/2022/repos/edexheim__info_ext_calib
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/edexheim__info_ext_calib.git
+cd edexheim__info_ext_calib
 docker/fetch_deps.sh /path/to/deps            # GTSAM f6ef1d6, Pangolin bcf41ec, Eigen 3.4.0 tarballs
 docker build --progress=plain --build-context deps=/path/to/deps -t osrr/edexheim__info_ext_calib:demo .
 docker/fetch_euroc.sh /path/to/euroc          # V1_02_medium ASL (668 MB)
