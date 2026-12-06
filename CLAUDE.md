@@ -73,3 +73,10 @@ docker build --progress=plain --build-context deps=/path/to/deps -t osrr/edexhei
 docker/fetch_euroc.sh /path/to/euroc
 docker run --rm --name osrr_infoextcalib -v /path/to/euroc:/data:ro -v /path/to/out:/out osrr/edexheim__info_ext_calib:demo
 ```
+
+<!-- osrr-prebuilt-image -->
+- Prebuilt image (instead of building): the fork's GitHub Actions workflow (`.github/workflows/osrr-docker.yml`)
+  builds this Dockerfile on every push to `osrr-replication` and publishes it as a public package (linux/amd64):
+  `docker pull ghcr.io/opensourceroboticsrepos/edexheim__info_ext_calib:demo`
+  `docker tag ghcr.io/opensourceroboticsrepos/edexheim__info_ext_calib:demo osrr/edexheim__info_ext_calib:demo`
+  then use the same `docker run` command as above. The demo itself still runs locally (data/GPU as noted above).
